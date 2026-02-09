@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatrics Final Exam (BSN 2 Version)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: white;
+            padding: 20px 30px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 85px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid #0d47a1;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .counter {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-width: 100px;
+            text-align: center;
+            white-space: nowrap;
+            margin-left: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e3f2fd;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        /* Question Area */
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 3px solid #e3f2fd;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .question-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(255, 65, 108, 0.3);
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #1a237e;
+            flex-grow: 1;
+            font-weight: 600;
+            padding-right: 15px;
+        }
+        
+        /* Options Grid */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            padding: 20px;
+            border: 3px solid #e3f2fd;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .option:hover {
+            background: #f0f7ff;
+            border-color: #4fc3f7;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(79, 195, 247, 0.15);
+        }
+        
+        .option-letter {
+            background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            border: 3px solid #29b6f6;
+        }
+        
+        .option.correct {
+            background: linear-gradient(135deg, #66bb6a, #43a047);
+            border-color: #43a047;
+            color: white;
+        }
+        
+        .option.correct .option-letter {
+            background: #43a047;
+            color: white;
+            border-color: #388e3c;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(135deg, #ef5350, #e53935);
+            border-color: #e53935;
+            color: white;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #e53935;
+            color: white;
+            border-color: #d32f2f;
+        }
+        
+        /* Feedback Area */
+        .feedback-area {
+            flex-shrink: 0;
+        }
+        
+        .feedback {
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: slideIn 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .feedback.correct {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            border: 3px solid #43a047;
+            color: #1b5e20;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            border: 3px solid #e53935;
+            color: #b71c1c;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            border: 3px solid #ffb300;
+            border-radius: 15px;
+            padding: 25px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .rationale.show {
+            display: block;
+        }
+        
+        .rationale h4 {
+            color: #ff6f00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .rationale p {
+            color: #ff6f00;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .calculation-work {
+            background: #fffde7;
+            border-left: 4px solid #4fc3f7;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05rem;
+            white-space: pre-line;
+        }
+        
+        /* Bottom Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: #e3f2fd;
+            border-top: 3px solid #bbdefb;
+            flex-shrink: 0;
+            height: 80px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(41, 182, 246, 0.4);
+            background: linear-gradient(135deg, #29b6f6, #0288d1);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #90a4ae, #78909c);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(144, 164, 174, 0.4);
+            background: linear-gradient(135deg, #78909c, #546e7a);
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(135deg, #ef5350, #e53935);
+            color: white;
+            display: none; /* Hidden by default */
+        }
+        
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(229, 57, 53, 0.4);
+            background: linear-gradient(135deg, #e53935, #c62828);
+        }
+        
+        .btn-cancel.show {
+            display: flex; /* Show when answer is selected */
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                height: 75px;
+                padding: 15px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1.05rem;
+                gap: 15px;
+            }
+            
+            .option-letter {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .question-area {
+                padding: 20px;
+            }
+            
+            .navigation {
+                padding: 15px 20px;
+                height: 70px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .nav-buttons {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .header {
+                height: 70px;
+                padding: 15px 20px;
+            }
+            
+            .question-area {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>Pediatrics Final Exam (BSN 2 Version)</h1>
+                <div class="subtitle">Complete 90 Question Review</div>
+            </div>
+            <div class="counter" id="counter">1/90</div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="question-area">
+                <div class="question-header">
+                    <div class="question-number" id="questionNumber">1</div>
+                    <div class="question-text" id="question"></div>
+                </div>
+                
+                <!-- Options Container -->
+                <div class="options-container" id="options"></div>
+            </div>
+            
+            <!-- Feedback Area -->
+            <div class="feedback-area">
+                <div class="feedback" id="feedback">
+                    <div class="feedback-icon" id="feedbackIcon"></div>
+                    <div id="feedbackText"></div>
+                </div>
+                <div class="rationale" id="rationale">
+                    <h4>📚 RATIONALE:</h4>
+                    <p id="rationaleText"></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Previous
+            </button>
+            <div class="nav-buttons">
+                <button class="btn btn-cancel" id="cancelBtn" onclick="cancelSelection()">
+                    ❌ Cancel
+                </button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                    Next ➡️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // All 90 questions with all content from the provided file
+        const questions = [
+            {
+                id: 1,
+                question: "1. A nurse is preparing to administer cefprozil 15mg/kg PO every 12 hr to a child. The child weights 45lb. Available is cefprozil 250 mg/5mL. How many mL should the nurse administer? (Round the answer to the nearest whole number. Use a leading zero if it applies. Do not use a trailing zero.)",
+                options: ["3 mL", "4 mL", "5 mL", "6 mL"],
+                correct: 0,
+                rationale: "Correct. 3 mL<br><br>Calculation:<br>45lb ÷ 2.2 = 20.45 kg<br>20.45 kg × 15 mg/kg = 306.81 mg total daily dose<br>(306.81 mg ÷ 250 mg) × 5 mL = 6.1362 mL daily<br>For every 12 hours: 6.1362 mL ÷ 2 = 3.0681 mL per dose<br>Rounded to nearest whole number = 3 mL"
+            },
+            {
+                id: 2,
+                question: "2. An infant is experiencing dyspnea related to patent ductus arteriosus (PDA). The nurse understands dyspnea occurs because blood is:",
+                options: [
+                    "Circulated through the lungs again, causing pulmonary circulatory congestion.",
+                    "Shunted past the pulmonary circulation, causing pulmonary hypoxia.",
+                    "Circulated through the ductus from the pulmonary artery to the aorta, by passing the left side of the heart.",
+                    "Shunted past cardiac arteries, causing myocardial hypoxia."
+                ],
+                correct: 0,
+                rationale: "Correct. In PDA, blood flows from the aorta (high pressure) to the pulmonary artery (low pressure), causing increased pulmonary blood flow. This leads to pulmonary congestion and dyspnea as blood is recirculated through the lungs."
+            },
+            {
+                id: 3,
+                question: "3. The nurse would include in a teaching plan about mouth care for a child receiving chemotherapy to:",
+                options: [
+                    "Inspect the mouth weekly for ulcerations",
+                    "Clean the teeth manually with a soft toothbrush",
+                    "Visit a dental professional only during episodes of excessive bleeding or pain",
+                    "Use a potent commercial mouthwash"
+                ],
+                correct: 1,
+                rationale: "Correct. A soft toothbrush is recommended to prevent trauma to oral mucosa which is fragile during chemotherapy. Harsh brushing or alcohol-based mouthwashes can cause damage and increase infection risk."
+            },
+            {
+                id: 4,
+                question: "4. The nurse would instruct the client to eat which of the following foods to obtain the best supply of vitamin B12?",
+                options: [
+                    "Meats and Dairy Products",
+                    "Whole Grains",
+                    "Broccoli and Brussels Sprouts",
+                    "Green Leafy Vegetables"
+                ],
+                correct: 0,
+                rationale: "Correct. Vitamin B12 is primarily found in animal products such as meat, poultry, fish, eggs, and dairy. Plant foods do not naturally contain B12 unless fortified."
+            },
+            {
+                id: 5,
+                question: "5. A nurse is planning to teach parents of a preschool child with recently diagnosed cystic fibrosis why the child has respiratory problems. What should the nurse remember about the underlying pathophysiology?",
+                options: [
+                    "Endocrine glands secrete surplus hormones",
+                    "Lung parenchyma becomes inflamed",
+                    "Excessively thick mucus obstructs airways",
+                    "Airway irritability causes spasms"
+                ],
+                correct: 2,
+                rationale: "Correct. Cystic fibrosis is characterized by production of thick, sticky mucus that obstructs airways, leading to recurrent infections and respiratory problems. This is due to defective chloride transport in epithelial cells."
+            },
+            {
+                id: 6,
+                question: "6. A newly admitted patient blood work reveals Thrombocytopenia, purpura and normal bone marrow. Which of the following disorder is most likely the cause of this?",
+                options: [
+                    "Idiopathic thrombocytopenic Purpura",
+                    "Disseminated Intravascular Coagulation",
+                    "Von Willebrand Disease",
+                    "Henoch-Schonlein Purpura"
+                ],
+                correct: 0,
+                rationale: "Correct. ITP is characterized by isolated thrombocytopenia with normal bone marrow. The bone marrow shows normal or increased megakaryocytes. This distinguishes it from other causes of thrombocytopenia where bone marrow may be abnormal."
+            },
+            {
+                id: 7,
+                question: "7. A school-aged child is undergoing chemotherapy. How can the nurse best manage a common side effect of chemotherapy?",
+                options: [
+                    "Provide meticulous oral hygiene",
+                    "Keep the hair cut short",
+                    "Restrict fluid intake",
+                    "Institute contact precautions."
+                ],
+                correct: 0,
+                rationale: "Correct. Mucositis and oral ulcerations are common side effects of chemotherapy. Meticulous oral care helps prevent infection, promote healing, and provide comfort. This includes gentle cleaning, saline rinses, and avoiding irritants."
+            },
+            {
+                id: 8,
+                question: "8. A nurse is caring for a 4 year old child who has a new diagnosis of diabetes mellitus and is distressed after an insulin injection. Which of the following play activities should the nurse recognize is therapeutic in helping the child deal with the injection?",
+                options: [
+                    "A video game",
+                    "A story book about a child who has diabetes.",
+                    "A needleless syringe and a doll",
+                    "A period of play in the playroom"
+                ],
+                correct: 2,
+                rationale: "Correct. Therapeutic play with medical equipment (like a needleless syringe and doll) allows the child to express feelings, gain mastery over the situation, and work through anxiety related to injections in a safe, controlled environment."
+            },
+            {
+                id: 9,
+                question: "9. A nurse is caring for a 6-week old infant who has hypertrophic pyloric stenosis (HPS). Which of the following clinical manifestations should the nurse expect?",
+                options: [
+                    "Distended neck veins",
+                    "Projectile vomiting",
+                    "Red current jelly stools",
+                    "Ridged abdomen"
+                ],
+                correct: 1,
+                rationale: "Correct. Projectile, non-bilious vomiting is the hallmark of HPS. It typically begins around 3-6 weeks of age and becomes progressively more forceful. The vomiting occurs shortly after feeding."
+            },
+            {
+                id: 10,
+                question: "10. The nurse devices a teaching plan for the patients with aplastic anemia. Which of the following is the most important concept to teach for health maintenance?",
+                options: [
+                    "Get 8 hours of sleep at night and take naps during the day.",
+                    "Eat animal protein and dark leafy green vegetables each day.",
+                    "Practice yoga and meditation to decrease stress and anxiety",
+                    "Avoid exposure to others with acute infections."
+                ],
+                correct: 3,
+                rationale: "Correct. Patients with aplastic anemia have pancytopenia (low RBCs, WBCs, and platelets). Avoiding infections is critical due to neutropenia. Even minor infections can become serious in immunocompromised patients."
+            },
+            {
+                id: 11,
+                question: "11. Which should be a priority when caring for a school age child admitted to the pediatric unit with the diagnosis of Guillain-Barre syndrome?",
+                options: [
+                    "Evaluate the child for bilateral muscle strength",
+                    "Assess the child for ability to follow simple commands",
+                    "Implement range of motion exercises",
+                    "Provide a child with diversional activity."
+                ],
+                correct: 0,
+                rationale: "Correct. Guillain-Barre syndrome causes ascending paralysis. Monitoring muscle strength bilaterally is essential to track progression of paralysis and respiratory involvement, which is the most serious complication."
+            },
+            {
+                id: 12,
+                question: "12. Which of the following test will be the most accurate test to diagnose HIV for a 2 month old infant?",
+                options: [
+                    "ELISA Test",
+                    "Western Blot immunoassay",
+                    "HIV RNA/PCR testing",
+                    "T cell count"
+                ],
+                correct: 2,
+                rationale: "Correct. HIV RNA/PCR detects viral genetic material and can diagnose HIV in infants as young as 1-2 months. Standard antibody tests (ELISA/Western Blot) are unreliable in infants under 18 months due to maternal antibody transfer."
+            },
+            {
+                id: 13,
+                question: "13. The goals of palliative care include which of the following?",
+                options: [
+                    "Enhance the quality of life.",
+                    "All of the above.",
+                    "To assist in complex decision making",
+                    "To relieve the physical, emotional, social, and spiritual distress produced by life limiting conditions."
+                ],
+                correct: 1,
+                rationale: "Correct. Palliative care focuses on comprehensive relief of suffering across all dimensions (physical, emotional, social, spiritual), assists with complex decisions, and enhances quality of life."
+            },
+            {
+                id: 14,
+                question: "14. The nurse reports to the healthcare provider signs of increased intracranial pressure in an infant with myelomeningocele who has which finding?",
+                options: [
+                    "Minimal lower extremity movement",
+                    "A fontanelle that bulges with crying",
+                    "A high pitched cry",
+                    "Overflow voiding only"
+                ],
+                correct: 2,
+                rationale: "Correct. A high-pitched cry is a classic sign of increased intracranial pressure in infants. Other signs include bulging fontanelle, vomiting, irritability, and setting sun sign. Myelomeningocele is often associated with hydrocephalus."
+            },
+            {
+                id: 15,
+                question: "15. While feeding a 3-month old infant, who has Tetralogy of Fallot, you notice the infant's skin begins to have a bluish tint and the breathing rate has increased. Your immediate nursing action would be to:",
+                options: [
+                    "Stop feeding the infant and place the infant in the knee-to-chest position and administer oxygen.",
+                    "Assess the infant's heart rate and rhythm.",
+                    "Stop feeding the infant and provide suction.",
+                    "Continue feeding the infant and place the infant on oxygen."
+                ],
+                correct: 0,
+                rationale: "Correct. This describes a \"tet spell\" - hypercyanotic episode in TOF. Knee-chest position increases systemic vascular resistance, reducing right-to-left shunt. Stopping feeding reduces oxygen demand. Oxygen administration helps increase oxygenation."
+            },
+            {
+                id: 16,
+                question: "16. A mother calls the pediatric clinic to ask when her daughter will receive Varicella vaccine. Your answer to her question is:",
+                options: [
+                    "At 12 months and 4-6 years",
+                    "At 2, 4 and 6 months",
+                    "At 6 months and 12 months",
+                    "At 4 months and 4-6 years."
+                ],
+                correct: 0,
+                rationale: "Correct. Varicella vaccine is typically given as two doses: first dose at 12-15 months and second dose at 4-6 years. The second dose can be given earlier (minimum 3 months after first) but 4-6 years is standard."
+            },
+            {
+                id: 17,
+                question: "17. A nurse is planning care for a child who has suspected epiglottitis. Which of the following actions should the nurse take?",
+                options: [
+                    "Transport the child to radiology for a throat x-ray.",
+                    "Obtain a throat culture",
+                    "Place the child in an upright position",
+                    "Visualize the epiglottitis with a tongue depressor."
+                ],
+                correct: 2,
+                rationale: "Correct. Upright position helps maintain airway patency in epiglottitis. Never leave child unattended, attempt throat examination, or obtain throat culture as these can trigger complete airway obstruction. Emergency equipment must be available."
+            },
+            {
+                id: 18,
+                question: "18. The nurse is caring for a 10 year old child who has an acute head injury, has pediatric Glasgow Coma Scale score of 9 and is unconscious. What intervention should the nurse include in the child's care plan?",
+                options: [
+                    "Elevate the head of the bed 15 to 30 degrees with the head maintained in midline.",
+                    "Turn the child's head from side to side frequently",
+                    "Perform active range of motion and non therapeutic touch every 8 hours.",
+                    "Suction the child frequently (every 1-2 hours) to maintain clear airway."
+                ],
+                correct: 0,
+                rationale: "Correct. Elevating head of bed 15-30° with head midline promotes venous drainage from brain, reducing intracranial pressure. Frequent turning/suctioning can increase ICP. Active ROM is contraindicated in acute head injury."
+            },
+            {
+                id: 19,
+                question: "19. A nurse is caring for a 10 year old child who will need to be hospitalized for an extended period of time. Which of the following actions should the nurse include in the nursing plan to meet the client's psychosocial needs according to Erikson?",
+                options: [
+                    "Arrange for the hospital teacher to do lesson plans",
+                    "Allow the client to select his own food off the menu",
+                    "Encourage visits from the client's friends",
+                    "Provide a daily session with a play therapist"
+                ],
+                correct: 0,
+                rationale: "Correct. Industry vs. Inferiority stage (6-12 years). Maintaining school work helps child feel productive and competent, preventing feelings of inferiority compared to peers. This supports normal developmental tasks during hospitalization."
+            },
+            {
+                id: 20,
+                question: "20. A 17 year old adolescent was recently found to have type 2 diabetes mellitus. What information will the nurse include when providing education to the family?",
+                options: [
+                    "\"This condition causes weight loss and decreased appetite, thirst, and urination.\"",
+                    "\"Your teen will need insulin injections for the rest of her life.\"",
+                    "\"This is a condition where the body produces antibodies against its own cells.\"",
+                    "\"The most important interventions are good nutrition and portion control.\""
+                ],
+                correct: 3,
+                rationale: "Correct. Type 2 diabetes is primarily managed with lifestyle modifications: nutrition therapy, weight management, and physical activity. Medications may be added but lifestyle is cornerstone. Type 1 requires insulin; type 2 may not."
+            },
+            {
+                id: 21,
+                question: "21. The nurse assessing a child with acute poststreptococcal glomerulonephritis should be alert for which finding?",
+                options: [
+                    "Tea-colored urine",
+                    "Increased urine output",
+                    "Hypotension",
+                    "Weight gain"
+                ],
+                correct: 0,
+                rationale: "Correct. Tea-colored or cola-colored urine indicates hematuria, characteristic of PSGN. Other findings include edema, hypertension, and decreased urine output. Weight gain from fluid retention is common."
+            },
+            {
+                id: 22,
+                question: "22. A 3½-year-old child with severe iron-deficiency anemia is seen by a nurse in the clinic. In addition to weakness and fatigue, what should the nurse expect the child to exhibit?",
+                options: [
+                    "Increased blood pressure",
+                    "Increased pulse rate",
+                    "Warm Skin",
+                    "Cyanosis of the nail beds"
+                ],
+                correct: 1,
+                rationale: "Correct. Increased pulse rate (tachycardia) is a compensatory mechanism in anemia to maintain oxygen delivery. The heart pumps faster to circulate fewer RBCs more frequently. Other signs include pallor, irritability, and systolic murmur."
+            },
+            {
+                id: 23,
+                question: "23. The nurse observes that a client with sickle cell anemia and on a blood transfusion regimen has cardiac dysrhythmias due to iron overdose toxicity. Which medication is most beneficial to this client?",
+                options: [
+                    "Deferoxamine",
+                    "Dimercaprol",
+                    "Trientine",
+                    "Ferrous gluconate"
+                ],
+                correct: 0,
+                rationale: "Correct. Deferoxamine is an iron chelator used to treat iron overload from frequent transfusions in sickle cell anemia. It binds excess iron for excretion. Ferrous gluconate would worsen iron overload. Others are for different metal toxicities."
+            },
+            {
+                id: 24,
+                question: "24. A nurse is caring for a 3-month old infant with congenital hypothyroidism. What should the parents be taught about the probably long-term effect of the condition if treatment is not begun immediately?",
+                options: [
+                    "Myxedema",
+                    "Spastic paralysis",
+                    "Thyrotoxicosis",
+                    "Cognitive impairment"
+                ],
+                correct: 3,
+                rationale: "Correct. Untreated congenital hypothyroidism causes irreversible cognitive impairment and developmental delays. Thyroid hormone is critical for brain development in first 2-3 years. Early treatment (within first few weeks) prevents intellectual disability."
+            },
+            {
+                id: 25,
+                question: "25. A nurse is preparing to administer digoxin 12 mcg/kg/day PO to divide equally every 12 to a school-age child who weighs 66 lb. Available is digoxin elixir 0.05 mg/ mL. How many mL should the nurse administer per dose? (Round the answer to the nearest tenth. Use a leading zero if it applies. Do not use a trailing zero.)",
+                options: ["3.6 mL", "3.0 mL", "4.0 mL", "3.5 mL"],
+                correct: 0,
+                rationale: "Correct. 3.6 mL<br><br>Calculation:<br>66 lb ÷ 2.2 = 30 kg<br>12 mcg/kg/day × 30 kg = 360 mcg/day = 0.36 mg/day<br>0.36 mg/day ÷ 0.05 mg/mL = 7.2 mL/day total<br>Divided every 12 hours: 7.2 mL ÷ 2 = 3.6 mL per dose"
+            },
+            {
+                id: 26,
+                question: "26. A child with juvenile idiopathic arthritis (JIA) reports to the school clinic. He is experiencing redness and pain in the eye. The nurse suspects the child may have:",
+                options: [
+                    "Eye strain",
+                    "Iridocyclitis",
+                    "Pink eye",
+                    "Presbyopia"
+                ],
+                correct: 1,
+                rationale: "Correct. Iridocyclitis (anterior uveitis) is a serious complication of JIA, occurring in up to 20% of cases. It's often asymptomatic initially but can cause eye pain, redness, and photophobia. Regular ophthalmologic screening is essential for JIA patients."
+            },
+            {
+                id: 27,
+                question: "27. A long term complication seen in Thalassemia major are associated to which of the following?",
+                options: [
+                    "Hemochromatosis/Hemosiderosis",
+                    "Immunosuppressive therapy",
+                    "Fatigue",
+                    "Deferoxamine usage"
+                ],
+                correct: 0,
+                rationale: "Correct. Chronic transfusion therapy in thalassemia major leads to iron overload (hemosiderosis), affecting heart, liver, and endocrine organs. Iron chelation therapy (like deferoxamine) is needed to prevent this complication."
+            },
+            {
+                id: 28,
+                question: "28. The nurse is trying to offer assistance to the family of a dying child. The nurse can:",
+                options: [
+                    "Praise them for the care they are giving their child.",
+                    "Inform the family that they should have taken better care of their child.",
+                    "Tell the family to wait until after the death to discuss feelings",
+                    "Tell them that the staff will perform all of the final care."
+                ],
+                correct: 0,
+                rationale: "Correct. Validating family's efforts provides emotional support. Blaming families is never appropriate. Encouraging expression of feelings is therapeutic. Offering choices about participation in final care respects family preferences."
+            },
+            {
+                id: 29,
+                question: "29. A nurse is caring for a client with diabetes mellitus who is prescribed regular insulin via a sliding scale. After administering the correct dose at 0715, the nurse should ensure the client receives breakfast at which of the following times?",
+                options: [
+                    "0745",
+                    "0730",
+                    "0815",
+                    "0720"
+                ],
+                correct: 0,
+                rationale: "Correct. Regular insulin has onset of 30 minutes. It should be given 20-30 minutes before meals to match insulin peak with postprandial glucose rise. Giving at 0715 means breakfast at 0745 (30 minutes later)."
+            },
+            {
+                id: 30,
+                question: "30. An 8 year old child is admitted for asthma. The nurse would expect to carry out which of the following measures to care for this child:",
+                options: [
+                    "Place child flat in the bed",
+                    "Limit fluid intake",
+                    "Encourage rapid breathing",
+                    "Monitor oxygen saturation"
+                ],
+                correct: 3,
+                rationale: "Correct. Monitoring oxygen saturation is essential in asthma to assess oxygenation status and guide treatment. High Fowler's position, adequate hydration, and slow deep breathing are recommended - not flat position, fluid restriction, or rapid breathing."
+            },
+            {
+                id: 31,
+                question: "31. A nurse is caring for a 17 year old who is experiencing a relapse of leukemia and is refusing treatment. The client's mother insists that the client receives treatment. Which of the following actions should the nurse take?",
+                options: [
+                    "Offer the client an antiemetic",
+                    "Notify the provider of the situation",
+                    "Initiate the IV per the parent's request.",
+                    "Administer a sedative to calm the client."
+                ],
+                correct: 1,
+                rationale: "Correct. At 17, the adolescent may be considered a mature minor. The ethical/legal conflict between patient autonomy and parental authority requires provider notification. The healthcare team must address consent/assent issues before proceeding with treatment."
+            },
+            {
+                id: 32,
+                question: "32. A nurse is caring for a child who has otitis media. Which of the following assessment findings should the nurse expect?",
+                options: [
+                    "Clear drainage from the affected ear.",
+                    "Pain when manipulating the affected ear lobe.",
+                    "Tugging on the affected ear lobe.",
+                    "Erythema and edema of the affected ear."
+                ],
+                correct: 2,
+                rationale: "Correct. Ear tugging/pulling is common in young children with otitis media as they try to relieve pressure/pain. Otitis externa causes pain with ear lobe manipulation. Purulent drainage suggests tympanic membrane rupture. Erythema/edema suggest otitis externa."
+            },
+            {
+                id: 33,
+                question: "33. The nurse is planning care for an 18 month old toddler. Which of the following should be included in the child's care?",
+                options: [
+                    "Allow the child to walk independently on the nursing unit.",
+                    "Hold and cuddle the child often",
+                    "Encourage the child to feed himself finger foods.",
+                    "Engage the child in games with other children."
+                ],
+                correct: 1,
+                rationale: "Correct. 18-month-olds are in autonomy vs shame/doubt stage. They need security and comfort during hospitalization. Holding/cuddling meets emotional needs. Safety requires supervision when walking. Parallel play (not cooperative) is age-appropriate."
+            },
+            {
+                id: 34,
+                question: "34. A nurse is admitting a child who has leukemia and a critically low platelet count. Which of the following precautions should the nurse initiate?",
+                options: [
+                    "Neutropenic",
+                    "Bleeding",
+                    "Droplet",
+                    "Contact"
+                ],
+                correct: 1,
+                rationale: "Correct. Low platelet count (<50,000/mm³) requires bleeding precautions: avoid IM injections, use soft toothbrush, prevent falls, monitor for bleeding. Neutropenic precautions are for low WBC. Droplet/contact are for specific infections."
+            },
+            {
+                id: 35,
+                question: "35. Which of the following are principles of palliative care? Select all that apply.",
+                options: [
+                    "Seek to relieve the physical, emotional, social, and spiritual distress produced by life-limiting conditions; to assist in complex decision making; and to enhance the quality of life",
+                    "Establish a goal of care on which the health care team can work together to achieve, and rarely stray from that goal",
+                    "Establish goals of care that address the physical, emotional, social, and spiritual distress experienced by patients and their families",
+                    "Show expertise and clinical education in the principles of making the transition with children from curative to palliative care or methods of adequately managing children's and families' pain and suffering during the dying process",
+                    "Evaluate suffering and the impact of the goals of care because nurses spend much more time with patients and their families compared to other medical team members"
+                ],
+                correct: [0, 2, 3],
+                rationale: "Correct. Palliative care focuses on comprehensive relief of suffering across all dimensions (physical, emotional, social, spiritual), assists with complex decisions, enhances quality of life, and requires expertise in transitioning from curative to comfort-focused care."
+            },
+            {
+                id: 36,
+                question: "36. A 5 year old child is undergoing chemotherapy. The mother tells the nurse that the child is not up to date on the required immunizations for school. What is the BEST response by the nurse?",
+                options: [
+                    "\"By this time your child has developed sufficient antibodies to provide immunity.\"",
+                    "\"It's important to complete the immunizations because your child needs to be protected from childhood diseases that could be fatal.\"",
+                    "\"Maintaining current immunizations is critical. Make sure the series is completed.\"",
+                    "\"This isn't the best time to finish the immunizations because your child's immune system is suppressed.\""
+                ],
+                correct: 3,
+                rationale: "Correct. Live vaccines are contraindicated during chemotherapy due to immunosuppression. Inactivated vaccines may have reduced efficacy. Immunizations should be postponed until immune function recovers (typically 3-6 months after chemotherapy)."
+            },
+            {
+                id: 37,
+                question: "37. When the frustrated mother of an 8 month old child with gastroesophageal reflux asks what can be done to limit the reflux, the nurse suggests:",
+                options: [
+                    "Following the formula with 3 ounces of water",
+                    "Giving large feedings several times per day.",
+                    "Warming the formula before feeding the child.",
+                    "Thickening the formula with cereal."
+                ],
+                correct: 3,
+                rationale: "Correct. Thickening formula with rice cereal (1-3 tsp per oz) helps reduce reflux by making stomach contents heavier and less likely to regurgitate. Small, frequent feedings and upright positioning after feeds are also recommended."
+            },
+            {
+                id: 38,
+                question: "38. A nurse in a summer day camp that has access to a local beach has cared for several children with impetigo. What is the best nursing intervention to prevent complications?",
+                options: [
+                    "Administration of a systemic oral antibiotic and a topical antibiotic may be used as well.",
+                    "Administration of a system and a topical Antifungal.",
+                    "Removal of crusts with an antimicrobial liquid",
+                    "Use of an oil based soap for bathing."
+                ],
+                correct: 0,
+                rationale: "Correct. Impetigo (usually staph or strep) requires systemic antibiotics (oral) for extensive cases, with topical mupirocin for limited lesions. Removing crusts gently with warm soapy water helps antibiotic penetration. Antifungals are ineffective for this bacterial infection."
+            },
+            {
+                id: 39,
+                question: "39. The nervous parent asks when the big 'soft spot' (anterior fontanel) will be closed. The nurse's most informative response would be:",
+                options: [
+                    "\"Babies' soft spot close at different times depending on their growth rate.\"",
+                    "\"The big soft spot will close at around 24 months of age.\"",
+                    "\"The big soft spot is usually closed between 12 and 18 months of age.\"",
+                    "\"That big soft spot will be covered in bone by the end of the second month.\""
+                ],
+                correct: 2,
+                rationale: "Correct. Anterior fontanel typically closes between 12-18 months. Early closure (<9 months) may indicate craniosynostosis; delayed closure (>18 months) may suggest hydrocephalus, hypothyroidism, or other conditions requiring evaluation."
+            },
+            {
+                id: 40,
+                question: "40. Which stage of Erickson's theory would the nurse explain describes the development of a preschooler?",
+                options: [
+                    "Trust versus mistrust",
+                    "Initiative versus guilt",
+                    "Identity versus role confusion",
+                    "Autonomy versus sense of shame and doubt"
+                ],
+                correct: 1,
+                rationale: "Correct. Preschoolers (3-6 years) are in Initiative vs Guilt stage. They develop sense of purpose through planning/initiating activities. Success leads to initiative; too much criticism leads to guilt. Trust vs mistrust is infant; Autonomy is toddler; Identity is adolescent."
+            },
+            {
+                id: 41,
+                question: "41. The nurse is performing an admission assessment on the neonate and finds femoral pulses to be weaker than the brachial and radial pulses. The next nursing action should be:",
+                options: [
+                    "Notify the Physician",
+                    "Take the infant's blood pressure in all 4 extremities",
+                    "Place the infant in reverse Trendelenburg position",
+                    "Place the infant in the knee to chest position"
+                ],
+                correct: 1,
+                rationale: "Correct. Weaker femoral vs brachial pulses suggest coarctation of the aorta. The next step is measuring BP in all extremities to confirm gradient (higher BP in arms than legs). Then notify provider. Knee-chest is for tet spells; reverse Trendelenburg not indicated."
+            },
+            {
+                id: 42,
+                question: "42. Which of the following Reticulocyte count is an indicative of severe anemia for an infant?",
+                options: [
+                    "0.5%",
+                    "3%",
+                    "8%",
+                    "5%"
+                ],
+                correct: 2,
+                rationale: "Correct. Reticulocyte count indicates bone marrow response. Normal is 0.5-2%. In severe anemia, marrow increases production, raising reticulocytes (>3-5%). High count means marrow is responding; low count in anemia suggests bone marrow problem."
+            },
+            {
+                id: 43,
+                question: "43. When assessing a child after heart surgery to correct Tetralogy of Fallot (TOF), which finding should alert the nurse to suspect a low cardiac output?",
+                options: [
+                    "Capillary refill of 2 seconds and blood pressure of 97/67 mm Hg",
+                    "Extremities warm to the touch and pale skin",
+                    "Altered level of consciousness and thready pulse",
+                    "Bounding pulse and mottled skin"
+                ],
+                correct: 2,
+                rationale: "Correct. Low cardiac output signs: altered LOC (early sign), weak/thready pulses, cool extremities, prolonged capillary refill (>3 sec), decreased urine output. Warm extremities suggest adequate perfusion. Bounding pulses suggest high output or PDA."
+            },
+            {
+                id: 44,
+                question: "44. The new mother of a 2 day old neonate who weighed 8 pounds at birth is distressed that the baby has lost one-half pound. The home health nurse's response is of:",
+                options: [
+                    "Reassurance as this is a normal weight loss.",
+                    "Concern as this may be an indicator of inadequate nutrition.",
+                    "Alarm as this a drastic weight loss",
+                    "Alertness as such weight loss is not expected"
+                ],
+                correct: 0,
+                rationale: "Correct. Newborns normally lose 5-10% of birth weight in first week (0.5 lb from 8 lb = 6.25%, within normal range). Weight loss is from fluid shifts, meconium passage, and initial low intake. Regain by 10-14 days."
+            },
+            {
+                id: 45,
+                question: "45. A child receiving radiation and chemotherapy for a brain tumor has lost his hair. Which intervention would be most appropriate for this child?",
+                options: [
+                    "Reassure the child that no one will notice the missing hair.",
+                    "Reassure the child that the hair will grow back just as it was before",
+                    "Reassure the child that baldness is not important",
+                    "Reassure the child that hair will grow back but maybe a different color."
+                ],
+                correct: 3,
+                rationale: "Correct. Honest, realistic reassurance is best. Hair usually regrows 3-6 months after treatment ends but may have different color/texture initially. Saying \"no one will notice\" or \"it's not important\" dismisses child's feelings. \"Just as before\" may not be accurate."
+            },
+            {
+                id: 46,
+                question: "46. Choose the appropriate therapeutic measures used in a pediculosis capitis infestation. (Select all that apply.)",
+                options: [
+                    "Focus on prevention and spread of pediculosis",
+                    "Manual removal of nits.",
+                    "Second pediculicide treatment at 7 to 10 days",
+                    "Malathion as first line treatment",
+                    "Spray surroundings with an insecticide"
+                ],
+                correct: [0, 1, 2],
+                rationale: "Correct. Treatment includes: 1) Preventing spread by not sharing personal items; 2) Manual nit removal with fine-tooth comb; 3) Repeat treatment at 7-10 days to kill newly hatched lice. Malathion is second-line; insecticide sprays are not recommended for environment."
+            },
+            {
+                id: 47,
+                question: "47. Which iron-rich foods should the nurse recommend for a toddler-age client who is diagnosed with iron deficiency anemia? (Select all that apply).",
+                options: [
+                    "Broccoli",
+                    "Chicken",
+                    "Lean Steak",
+                    "Carrots",
+                    "Whole Milk"
+                ],
+                correct: [0, 1, 2],
+                rationale: "Correct. Heme iron (better absorbed) from meats: chicken, lean steak. Non-heme iron from plant sources: broccoli. Carrots have vitamin A but little iron. Whole milk is low in iron and can decrease iron absorption if given with meals."
+            },
+            {
+                id: 48,
+                question: "48. A nurse is preventing teaching to parent of preschooler who has eczema. Which of following instructions should the nurse include in the teaching?",
+                options: [
+                    "Give the child a bubble baths every day.",
+                    "Dress the child in woolen clothes during cold months.",
+                    "Apply a topical corticosteroid ointment to the affected area.",
+                    "Launder the child's clothing and fabric softener."
+                ],
+                correct: 2,
+                rationale: "Correct. Topical corticosteroids reduce inflammation in eczema flares. Daily bathing with mild soap (no bubble bath), patting dry, and immediate moisturizer application is recommended. Wool irritates; cotton is better. Avoid fabric softeners/dryer sheets."
+            },
+            {
+                id: 49,
+                question: "49. A nurse is caring for a client who has HIV. Which of following laboratory values is the nurse's priority?",
+                options: [
+                    "CD4-T-cell count 180 cells/mm3",
+                    "WBC 5000/mm3",
+                    "Positive Western blot test",
+                    "Platelets 150,000/mm3"
+                ],
+                correct: 0,
+                rationale: "Correct. CD4 count indicates immune status and guides treatment. <200 cells/mm³ defines AIDS and high infection risk. WBC and platelets are normal. Positive Western blot confirms HIV but doesn't indicate disease stage."
+            },
+            {
+                id: 50,
+                question: "50. A nurse is preparing to administer levothyroxine 0.175 mg PO once a day. The amount available is levothyroxine 88 mcg/tablet. How many tablets should the nurse administer per dose? (Round the answer to the nearest whole number. Use leading zero if it applies. Do not use a trailing zero.)",
+                options: ["2 tablets", "1 tablet", "3 tablets", "2.5 tablets"],
+                correct: 0,
+                rationale: "Correct. 2 tablets<br><br>Calculation:<br>0.175 mg = 175 mcg<br>175 mcg ÷ 88 mcg/tablet = 1.988 tablets<br>Rounded to nearest whole number = 2 tablets"
+            },
+            {
+                id: 51,
+                question: "51. An infant of a mother infected with HIV is seen in the clinic each month and is being monitored for symptoms indicative of human immunodeficiency virus (HIV) infection. The nurse assesses the infant, knowing that which infection is most common opportunistic infection of children infected with HIV?",
+                options: [
+                    "Gastroenteritis",
+                    "Meningitis",
+                    "Pneumocystis jiroveci pneumonia",
+                    "Cytomegalovirus infection"
+                ],
+                correct: 2,
+                rationale: "Correct. Pneumocystis jiroveci pneumonia (PJP, formerly PCP) is the most common opportunistic infection in HIV-infected children. Prophylaxis with trimethoprim-sulfamethoxazole is recommended for HIV-exposed infants and those with low CD4 counts."
+            },
+            {
+                id: 52,
+                question: "52. The nurse is aware that the Tanner staging system for sexual maturity is:",
+                options: [
+                    "Based on developmental achievement according to the age.",
+                    "Based on the development of pubic hair in girls",
+                    "Based on measured color of pigmentation on the scrotum",
+                    "Based on staged voice changes in males"
+                ],
+                correct: 1,
+                rationale: "Correct. Tanner staging assesses sexual maturity based on pubic hair development in both sexes, breast development in girls, and genital development in boys. It provides standardized assessment of pubertal development stages I-V."
+            },
+            {
+                id: 53,
+                question: "53. A nurse is caring for an infant who has inadequate motility of part of the intestine resulting in a mechanical obstruction. The nurse should identify this finding as manifestation of which of the following disorders?",
+                options: [
+                    "Hirschsprung's disease",
+                    "Encopresis",
+                    "Pyloric stenosis",
+                    "Enterocolitis"
+                ],
+                correct: 0,
+                rationale: "Correct. Hirschsprung's disease involves absence of ganglion cells in distal colon, causing lack of peristalsis and functional obstruction. Symptoms include failure to pass meconium, abdominal distension, and constipation. Requires surgical resection of aganglionic segment."
+            },
+            {
+                id: 54,
+                question: "54. A nurse is assessing a client who is postoperative and has anemia due to excess blood loss following surgery. Which of the following findings should the nurse expect?",
+                options: [
+                    "Bradycardia",
+                    "Diarrhea",
+                    "Fatigue",
+                    "Hypertension"
+                ],
+                correct: 2,
+                rationale: "Correct. Fatigue is a common symptom of anemia due to reduced oxygen-carrying capacity. Other signs include pallor, tachycardia (not bradycardia), shortness of breath, and dizziness. Hypertension is not typical unless from other causes."
+            },
+            {
+                id: 55,
+                question: "55. A nurse is assessing an 8-month-old infant for cerebral palsy. Which of the following findings is a possible manifestation of the condition?",
+                options: [
+                    "Smiles when a parent appears",
+                    "Sits with pillow props",
+                    "Uses a pincer grasp to pick up a toy",
+                    "Tracks an object with eyes"
+                ],
+                correct: 1,
+                rationale: "Correct. Delayed motor milestones like inability to sit without support by 8 months may indicate cerebral palsy. Smiling, tracking objects, and developing pincer grasp are expected at this age. Cerebral palsy involves motor impairment from non-progressive brain injury."
+            },
+            {
+                id: 56,
+                question: "56. The preoperative nurse is reviewing a child's history and physical before repair of a ventricular septal defect. Which assessment finding should the nurse expect?",
+                options: [
+                    "High hemoglobin and hematocrit levels",
+                    "High blood pressure in the arms and low blood pressure in the legs",
+                    "Severe cyanosis",
+                    "Bilateral lung sounds with rales and rhonchi"
+                ],
+                correct: 3,
+                rationale: "Correct. VSD causes left-to-right shunt, increasing pulmonary blood flow leading to pulmonary congestion. Rales/rhonchi indicate fluid in airways. Cyanosis is minimal unless Eisenmenger syndrome develops. Differential BP is seen in coarctation, not VSD."
+            },
+            {
+                id: 57,
+                question: "57. Which clinical manifestations would lead the nurse to suspect an infant has hydrocephaly? (Select all that apply).",
+                options: [
+                    "Bulging fontanelle",
+                    "Depressed fontanelle",
+                    "Increased head circumference",
+                    "Distended scalp veins",
+                    "Low-pitched cry",
+                    "Separation of the cranial sutures"
+                ],
+                correct: [0, 2, 3, 5],
+                rationale: "Correct. Hydrocephalus signs: bulging fontanelle (not depressed), rapidly increasing head circumference (>95th percentile), distended scalp veins, suture separation (splayed sutures), high-pitched cry (not low), sunset eyes, irritability. Early detection prevents neurological damage."
+            },
+            {
+                id: 58,
+                question: "58. A nurse is teaching the parents of an infant with cerebral palsy on how to provide optimal care. What should the nurse include in the teaching?",
+                options: [
+                    "Focus on cognitive rather than motor skills",
+                    "Maintain immobility of the limbs with splints",
+                    "Continue to offer a special formula to limit gagging",
+                    "Preserve muscle tone to prevent joint contractures."
+                ],
+                correct: 3,
+                rationale: "Correct. Preventing contractures through range of motion, positioning, and splinting is crucial in cerebral palsy management. A holistic approach addresses both motor and cognitive skills. Immobility worsens contractures; specialized feeding may be needed for dysphagia."
+            },
+            {
+                id: 59,
+                question: "59. Which action should the nurse take when providing postoperative nursing care to a child after insertion of ventriculoperitoneal (VP) shunt?",
+                options: [
+                    "Check the urine for glucose and protein",
+                    "Monitor for increased temperature.",
+                    "Administer narcotics for pain control",
+                    "Test cerebrospinal (CSF) fluid leakage for protein"
+                ],
+                correct: 1,
+                rationale: "Correct. Fever may indicate shunt infection (most common complication) or malfunction. Other signs: headache, vomiting, irritability, decreased LOC. Urine glucose/protein unrelated. CSF leakage testing not routine; report any leakage. Pain control is important but infection monitoring is priority."
+            },
+            {
+                id: 60,
+                question: "60. New foods should be introduced to the infant at intervals of:",
+                options: [
+                    "2 to 3 days",
+                    "8 to 10 days",
+                    "1 day",
+                    "5 to 7 days"
+                ],
+                correct: 0,
+                rationale: "Correct. Introducing one new food every 2-3 days allows identification of food allergies or intolerances. If reaction occurs, it's clear which food caused it. Rapid introduction makes identification difficult. Waiting too long delays nutritional variety."
+            },
+            {
+                id: 61,
+                question: "61. A 9 year old child has a fractured tibia and full leg cast is applied. Which assessment findings would the nurse IMMEDIATELY report to the health care provider? (Select all that apply).",
+                options: [
+                    "Tingling sensation in the foot",
+                    "Increased urine output",
+                    "Cold toes",
+                    "Pedal pulse of 90 beats per minute",
+                    "Inability to move toes"
+                ],
+                correct: [0, 2, 4],
+                rationale: "Correct. These are signs of compartment syndrome or impaired circulation: paresthesia (tingling), pallor, pulselessness, pain, paralysis (inability to move), poikilothermia (cold). Immediate reporting prevents tissue damage. Pedal pulse 90 is normal. Increased urine output unrelated."
+            },
+            {
+                id: 62,
+                question: "62. Immunosuppressive therapy is used as treatment for which of the following disorders?",
+                options: [
+                    "Sickle Cell Anemia",
+                    "Von Willebrand Disease",
+                    "Aplastic Anemia",
+                    "Thalassemia"
+                ],
+                correct: 2,
+                rationale: "Correct. Aplastic anemia involves immune-mediated destruction of bone marrow. Immunosuppressive therapy (antithymocyte globulin, cyclosporine) suppresses immune attack on marrow. Sickle cell and thalassemia are genetic hemoglobin disorders. Von Willebrand is clotting factor deficiency."
+            },
+            {
+                id: 63,
+                question: "63. Signs and symptoms of leukemia include all of the following EXCEPT:",
+                options: [
+                    "Petechiae",
+                    "Fevers",
+                    "Easy Bruising",
+                    "Blindness"
+                ],
+                correct: 3,
+                correctSingle: 3,
+                rationale: "Correct. Leukemia signs: fatigue, fever, bleeding (petechiae, easy bruising), bone pain, lymphadenopathy, hepatosplenomegaly. Blindness is not a typical presentation unless from CNS involvement or opportunistic infection. Retinal hemorrhages may occur but complete blindness is rare."
+            },
+            {
+                id: 64,
+                question: "64. The nurse instructs the parents of a 6-month-old infant that the introduction of solid food to the baby should be initiated with:",
+                options: [
+                    "Pureed fruits",
+                    "Pureed vegetables",
+                    "Rice cereal",
+                    "Quinoa"
+                ],
+                correct: 2,
+                rationale: "Correct. Iron-fortified rice cereal is recommended as first solid food around 6 months. It's easily digestible, hypoallergenic, and provides iron needed as maternal stores deplete. Single-grain cereals before fruits/vegetables. Quinoa may be introduced later."
+            },
+            {
+                id: 65,
+                question: "65. A young mother confides in the nurse that her husband does not want her to give so much attention to their new baby for fear that the child will become spoiled. The nurse's best response would be:",
+                options: [
+                    "\"Your husband knows that he is talking about. A lot of attention causes a child to become self-centered.\"",
+                    "\"Your husband is correct. Constant attention makes an infant irritable and spoiled.\"",
+                    "\"Your husband is not correct. Interaction helps an infant establish trust.\"",
+                    "\"Your husband is concerned for you as giving so much attention to an infant significantly depletes your energy.\""
+                ],
+                correct: 2,
+                rationale: "Correct. Responsive caregiving in infancy builds secure attachment and trust (Erikson's Trust vs Mistrust). Infants cannot be \"spoiled\" - meeting their needs promotes emotional security. Educating about developmental needs is appropriate."
+            },
+            {
+                id: 66,
+                question: "66. A healthy 2-month old infant is being seen in the local clinic for a well-child checkup and initial immunizations. When analyzing the pediatric record, which immunizations would the nurse anticipate administering at this appointment? (Select all that apply)",
+                options: [
+                    "Varicella (chickenpox) vaccine",
+                    "MMR (measles, mumps, and rubella)",
+                    "DTap (diptheria, tetanus, pertusis)",
+                    "Hib (hemophilus influenza vaccine)",
+                    "IPV (inactivated polio vaccine)",
+                    "PCV (pneumococcal vaccine)"
+                ],
+                correct: [2, 3, 4, 5],
+                rationale: "Correct. At 2 months: DTaP, Hib, IPV, PCV, Rotavirus (oral). Varicella given at 12-15 months. MMR given at 12-15 months. Hep B given at birth, 1-2 months, 6-18 months. Following CDC schedule prevents vaccine-preventable diseases."
+            },
+            {
+                id: 67,
+                question: "67. An 11 month old infant with iron deficiency anemia is started on an oral iron supplement. What information should the nurse include when teaching the parents about the side effects of iron supplements?",
+                options: [
+                    "The teeth may become stained",
+                    "The stools will take on a clay color",
+                    "The urine may turn red",
+                    "The skin will turn yellow"
+                ],
+                correct: 0,
+                rationale: "Correct. Iron supplements can stain teeth (give with dropper toward back of mouth). Stools become dark green/black (not clay-colored - clay suggests liver issues). Urine doesn't turn red. Skin yellowing suggests jaundice, not iron side effect."
+            },
+            {
+                id: 68,
+                question: "68. The nurse is caring for a 22-pound 1 year old child who has had open heart surgery is aware that the minimum acceptable urine output for the child is:",
+                options: [
+                    "42 mL/hour",
+                    "10 mL/hour",
+                    "8 mL/hour",
+                    "12 mL/hour"
+                ],
+                correct: 1,
+                rationale: "Correct. Minimum urine output: 1 mL/kg/hr. 22 lb ÷ 2.2 = 10 kg. 10 kg × 1 mL/kg/hr = 10 mL/hr. Monitoring urine output assesses renal perfusion and cardiac output after surgery. Less than 1 mL/kg/hr may indicate decreased perfusion."
+            },
+            {
+                id: 69,
+                question: "69. An infant with a cleft lip is fed with a special nipple. What should the nurse teach the parents about feeding their infant to minimize regurgitation?",
+                options: [
+                    "Offer a thickened formula.",
+                    "Burp frequently during a feeding.",
+                    "Place the child in an infant seat during feedings.",
+                    "Position the child on the side with the bottle propped."
+                ],
+                correct: 1,
+                rationale: "Correct. Frequent burping (every 1-2 oz) reduces air swallowing and regurgitation in cleft lip/palate infants. Thickened formula may be needed for palate defects. Upright positioning during/after feeds helps. Never prop bottle - risk of aspiration."
+            },
+            {
+                id: 70,
+                question: "70. A 9 year old child with type 1 diabetes is prone to have hypoglycemic episodes in the morning. Which intervention would be included in the school nurse's plan of care for this child?",
+                options: [
+                    "Limiting fluid intake during school hours.",
+                    "Considering the presence of diabetes but treating the child the same as the other children.",
+                    "Asking the child each day what was eaten for breakfast",
+                    "Checking several times a day for injuries because of participation in the physical education program"
+                ],
+                correct: 2,
+                rationale: "Correct. Morning hypoglycemia often relates to insulin dose, evening snack, or breakfast intake. Assessing breakfast helps identify patterns. Treating same as others ignores medical needs. Fluid limitation unrelated. Injury checking important but not specific to morning hypoglycemia."
+            },
+            {
+                id: 71,
+                question: "71. The nurse explains that the medication Prostaglandin E1 is being given to their child with transposition of the great vessels to:",
+                options: [
+                    "Keep the ductus arteriosus open",
+                    "Decrease pulmonary congestion",
+                    "Stimulate the production of red blood cells",
+                    "Increase blood flow to the system"
+                ],
+                correct: 0,
+                rationale: "Correct. Prostaglandin E1 maintains patency of ductus arteriosus, allowing mixing of oxygenated and deoxygenated blood in ductal-dependent lesions like transposition. This provides temporary stabilization until surgical correction (arterial switch)."
+            },
+            {
+                id: 72,
+                question: "72. The nurse anticipates that there will be two classic hematologic characteristics in the blood chemistry of a child with nephrotic syndrome which are: (Select all that apply)",
+                options: [
+                    "Hypolipidemia",
+                    "Anemia",
+                    "Hyperlipidemia",
+                    "Hypoproteinemia",
+                    "Hypoglycemia"
+                ],
+                correct: [2, 3],
+                rationale: "Correct. Nephrotic syndrome triad: proteinuria, hypoalbuminemia, edema. Hyperlipidemia occurs due to increased hepatic synthesis. Hypoproteinemia (low albumin) from urinary loss. Anemia may occur but not classic. Hypoglycemia not typical."
+            },
+            {
+                id: 73,
+                question: "73. A 17 year old student with type 1 diabetes asks the nurse which hormone causes the blood glucose level to rise. When responding, the nurse should explain in language that the client can understand that liver glycogenolysis is stimulated by a hormone secreted by the islets of Langerhans. Which hormone is this?",
+                options: [
+                    "Insulin",
+                    "Glucagon",
+                    "Adrenocorticotropic hormone (ACTH)",
+                    "Epinephrine"
+                ],
+                correct: 1,
+                rationale: "Correct. Glucagon from pancreatic alpha cells raises blood glucose by stimulating glycogen breakdown (glycogenolysis) and gluconeogenesis. Insulin lowers glucose. Epinephrine/ACTH also raise glucose but are not from pancreas. Understanding helps with hypoglycemia management."
+            },
+            {
+                id: 74,
+                question: "74. A nurse is assisting with a routine physical examination of an adolescent. The provider observes a lateral curvature of the spine. The nurse should expect the provider to document which of the following disorders?",
+                options: [
+                    "Lordosis",
+                    "Scoliosis",
+                    "Torticollis",
+                    "Kyphosis"
+                ],
+                correct: 1,
+                rationale: "Correct. Scoliosis is lateral curvature >10°. Often idiopathic in adolescents. Screening during growth spurts important. Lordosis is inward curvature (swayback). Kyphosis is outward curvature (hunchback). Torticollis is wry neck."
+            },
+            {
+                id: 75,
+                question: "75. What nursing assessment finding suggests that child with Nephrotic Syndrome is improving?",
+                options: [
+                    "Decreased protein levels in serum",
+                    "Increased ability of tissue to retain fluid",
+                    "Increased diuresis and decreased protein loss in urine",
+                    "Reduced blood pressure"
+                ],
+                correct: 2,
+                rationale: "Correct. Improvement in nephrotic syndrome: increased urine output (diuresis), decreased edema, reduced proteinuria. Serum protein increases as protein loss decreases. Fluid retention worsening indicates no improvement. BP reduction may occur but diuresis is key indicator."
+            },
+            {
+                id: 76,
+                question: "76. A nurse is caring for a 3 year old male child who presents with sudden abdominal pain and stools mixed with blood and mucus. The nurse should recognize that which of the following diagnoses is associated with these findings?",
+                options: [
+                    "Tracheoesophageal fistula",
+                    "Intussusception",
+                    "Hypertrophic pyloric stenosis",
+                    "Inguinal hernia"
+                ],
+                correct: 1,
+                rationale: "Correct. Intussusception classically presents with intermittent severe abdominal pain, currant jelly stools (blood/mucus), and sausage-shaped abdominal mass. Common in infants 3 months-3 years. Requires reduction (air/fluid enema or surgery)."
+            },
+            {
+                id: 77,
+                question: "77. A nurse analyzes the laboratory results of a child with Hemophilia. The nurse understands that which result will most likely be abnormal in this child?",
+                options: [
+                    "Hemoglobin level",
+                    "Hematocrit level",
+                    "Partial thromboplastin time",
+                    "Platelet count"
+                ],
+                correct: 2,
+                rationale: "Correct. Hemophilia A (factor VIII deficiency) and B (factor IX) prolong PTT (intrinsic pathway). PT (extrinsic pathway) normal. Platelet count normal. Hemoglobin/hematocrit may be low if bleeding but not diagnostic. Specific factor assays confirm diagnosis."
+            },
+            {
+                id: 78,
+                question: "78. A nurse is teaching a client who has a new diagnosis of hyperparathyroidism. The nurse should include in the teaching that the client is at risk for which of the following complications?",
+                options: [
+                    "Pathologic fractures",
+                    "Fluid retention",
+                    "Impaired skin integrity",
+                    "Dysphagia"
+                ],
+                correct: 0,
+                rationale: "Correct. Hyperparathyroidism causes hypercalcemia, leading to bone demineralization and pathologic fractures. \"Bones, stones, groans, and psychiatric overtones\": bone pain, kidney stones, abdominal pain, depression. Fluid retention/dysphagia not typical."
+            },
+            {
+                id: 79,
+                question: "79. When assessing an 18 month toddler, the nurse would expect the child to be able to:",
+                options: [
+                    "jump with both feet",
+                    "Use a vocabulary of 300 words",
+                    "Demonstrate independent dressing",
+                    "Walk upstairs with one hand held"
+                ],
+                correct: 3,
+                rationale: "Correct. 18-month milestones: walks alone, walks upstairs with help, says 10-20 words, feeds self with spoon. Jumping develops around 2 years. 300 words by 3 years. Independent dressing by 3-4 years. Assessment identifies developmental delays."
+            },
+            {
+                id: 80,
+                question: "80. A diagnosis of Hodgkin's disease is suspected in a 12 year old child seen in a clinic. After diagnostic tests are performed, which test results confirm the diagnosis of Hodgkin's disease?",
+                options: [
+                    "The presence of blast cells in the bone marrow.",
+                    "The presence of Epstein-Barr virus in the blood",
+                    "The presence of lymphocytes in the cerebrospinal fluid",
+                    "The presence of Reed-Sternberg cells in the lymph nodes."
+                ],
+                correct: 3,
+                rationale: "Correct. Reed-Sternberg cells (large malignant B-cells) pathognomonic for Hodgkin lymphoma. Diagnosed by lymph node biopsy. Staging determines treatment (chemotherapy/radiation). Non-Hodgkin lymphoma lacks these cells. Epstein-Barr associated but not diagnostic."
+            },
+            {
+                id: 81,
+                question: "81. A nurse is caring for a client who is to receive liquid medications via a gastrostomy tube. The client is prescribed phenytoin 250 mg. The amount available is phenytoin oral solution 25 mg/5 mL. How many mL should the nurse administer per dose? (Round the answer to the nearest whole number. Use a leading zero if it applies. Do not use a trailing zero.)",
+                options: ["50 mL", "25 mL", "12.5 mL", "5 mL"],
+                correct: 0,
+                rationale: "Correct. 50 mL<br><br>Calculation:<br>Formula: (Desired ÷ Available) × Quantity<br>(250 mg ÷ 25 mg) × 5 mL = 10 × 5 mL = 50 mL<br><br>For GT administration: flush before/after, check placement, administer separately from tube feeds to ensure absorption."
+            },
+            {
+                id: 82,
+                question: "82. A nurse is providing teaching to a parent of child who has celiac disease. The nurse should include which of the following food choices for this child?",
+                options: [
+                    "Barley",
+                    "Rye",
+                    "Wheat",
+                    "Rice"
+                ],
+                correct: 3,
+                rationale: "Correct. Celiac disease requires gluten-free diet: avoid wheat, barley, rye. Rice is naturally gluten-free. Other safe grains: corn, quinoa, buckwheat, amaranth. Oats may be contaminated; use certified gluten-free oats. Lifelong adherence prevents intestinal damage."
+            },
+            {
+                id: 83,
+                question: "83. When advising the mother of a 1 year old child, the nurse recommends that children 1 year of age and older should limit whole milk consumption to:",
+                options: [
+                    "32 ounces per day",
+                    "50 ounces per day",
+                    "8 ounces per day",
+                    "24 ounces per day."
+                ],
+                correct: 3,
+                rationale: "Correct. AAP recommends ≤24 oz whole milk daily for toddlers 1-2 years. Excessive milk displaces solid foods, causing iron deficiency anemia. After age 2, switch to low-fat milk. Milk provides calcium/vitamin D but should not be primary nutrition source."
+            },
+            {
+                id: 84,
+                question: "84. A 1 year old has been admitted for complete repair of a tetralogy of Fallot. What assessment finding should the nurse expect to be documented?",
+                options: [
+                    "Increasing cyanosis",
+                    "Pale skin color",
+                    "Weight gain.",
+                    "Decrease in hemoglobin and hematocrit"
+                ],
+                correct: 0,
+                rationale: "Correct. TOF features: VSD, overriding aorta, pulmonary stenosis, RV hypertrophy. Cyanosis worsens with activity/crying (tet spells). Polycythemia (increased Hgb/Hct) develops as compensation. Weight gain may be poor (failure to thrive). Pallor suggests anemia."
+            },
+            {
+                id: 85,
+                question: "85. Elevated ADH levels and Hyponatremia is seen with which of the following disorders?",
+                options: [
+                    "Diabetes Insipidus",
+                    "Acromegaly",
+                    "Addison's disease",
+                    "Syndrome of Inappropriate Antidiuretic Hormone"
+                ],
+                correct: 3,
+                rationale: "Correct. SIADH: inappropriate ADH secretion causes water retention, hyponatremia, concentrated urine. Diabetes insipidus: ADH deficiency causes polyuria, hypernatremia. Addison's: cortisol deficiency causes hyponatremia but not elevated ADH. Acromegaly: GH excess."
+            },
+            {
+                id: 86,
+                question: "86. A toddler with hemophilia A is receiving factor VIII. The mother asks the nurse, \"If my child hurts himself or herself, I'll give 2 children's ibuprofen. Is that right?\" How will the nurse respond?",
+                options: [
+                    "\"Give your child acetaminophen. Ibuprofen may cause bleeding.\"",
+                    "\"You seem concerned about giving medications to your child.\"",
+                    "\"No. I'll explain why your child isn't allowed pain medications.\"",
+                    "\"That's right. Ibuprofen will ease the pain.\""
+                ],
+                correct: 0,
+                rationale: "Correct. NSAIDs like ibuprofen inhibit platelet function, increasing bleeding risk in hemophilia. Acetaminophen is safer for pain/fever. Addressing specific question directly is appropriate. Pain medications are allowed but must be chosen carefully."
+            },
+            {
+                id: 87,
+                question: "87. A nurse is monitoring a child for manifestations of hemorrhage following a tonsillectomy. Which of the following findings is a manifestation of this postoperative complication?",
+                options: [
+                    "Reports of thirst.",
+                    "Reports of pain",
+                    "Frequent swallowing",
+                    "Mouth breathing"
+                ],
+                correct: 2,
+                rationale: "Correct. Frequent swallowing suggests blood trickling down throat after tonsillectomy. Other signs: vomiting bright red blood, tachycardia, pallor, restlessness. Thirst/pain expected. Mouth breathing from swelling but not specific to hemorrhage."
+            },
+            {
+                id: 88,
+                question: "88. A 10 year old child diagnosed with asthma has been placed on albuterol via a metered-dose inhaler (MDI). The patient might exhibit which of the following side effects of this medication?",
+                options: [
+                    "Tremors",
+                    "Lethargy",
+                    "Bradycardia",
+                    "Somnolence"
+                ],
+                correct: 0,
+                rationale: "Correct. Albuterol (beta-2 agonist) side effects: tremors, tachycardia, nervousness, headache. Beta-2 selectivity reduces but doesn't eliminate cardiac effects. Lethargy/bradycardia/somnolence are not typical - may indicate hypoxia or other issues."
+            },
+            {
+                id: 89,
+                question: "89. A pregnant client tells the nurse in the prenatal clinic that although she and her husband do not have the disease, she has a 1 year old daughter with sickle cell anemia. She asks the nurse, \"Will this baby also have sickle cell anemia?\" How should the nurse respond?",
+                options: [
+                    "\"If your partner has the sickle cell gene, 50% of your children will have sickle cell anemia.\"",
+                    "\"Only one child in a family is affected, so the other probably will be all right.\"",
+                    "\"The chance that another child will have sickle cell anemia is 25%.\"",
+                    "\"The most likely conclusion is that your children will have sickle cell anemia.\""
+                ],
+                correct: 2,
+                rationale: "Correct. Sickle cell anemia is autosomal recessive. Both parents are carriers (AS). Each pregnancy: 25% affected (SS), 50% carrier (AS), 25% normal (AA). Previous child's status doesn't affect current pregnancy probability. Genetic counseling recommended."
+            },
+            {
+                id: 90,
+                question: "90. A nurse is preparing to administer 250 mg of an antibiotic IM. Available is 3g/5 mL. How many mL should the nurse administer per dose? (Round the answer to the nearest tenth. Use a leading zero if it applies. Do not use a trailing zero.)",
+                options: ["0.4 mL", "0.5 mL", "0.3 mL", "0.6 mL"],
+                correct: 0,
+                rationale: "Correct. 0.4 mL<br><br>Calculation:<br>3 g = 3000 mg<br>Concentration: 3000 mg/5 mL = 600 mg/mL<br>250 mg ÷ 600 mg/mL = 0.4166 mL<br>Rounded to nearest tenth = 0.4 mL<br><br>Always verify calculations and use appropriate injection technique."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let answers = Array(questions.length).fill(null);
+
+        function loadQuestion() {
+            const questionData = questions[currentQuestion];
+            
+            if (!questionData) {
+                document.getElementById('question').textContent = "No question available.";
+                return;
+            }
+            
+            // Update progress and counter
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+            document.getElementById('questionNumber').textContent = questionData.id;
+            
+            // Load question content
+            document.getElementById('question').innerHTML = questionData.question;
+            loadOptions(questionData);
+            
+            // Reset feedback
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            document.getElementById('cancelBtn').classList.remove('show');
+            
+            // Update navigation
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = !answers[questionData.id - 1];
+            document.getElementById('nextBtn').textContent = currentQuestion >= questions.length - 1 ? 'Finish ➡️' : 'Next ➡️';
+        }
+
+        function loadOptions(questionData) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div>${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Check for stored answer
+            const storedAnswer = answers[questionData.id - 1];
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                selectOption(storedAnswer, true);
+                document.getElementById('nextBtn').disabled = false;
+            }
+        }
+
+        function selectOption(index, fromMemory = false) {
+            const questionData = questions[currentQuestion];
+            
+            if (selectedOption !== null && !fromMemory) return;
+            
+            if (!fromMemory) {
+                selectedOption = index;
+                answers[questionData.id - 1] = index;
+            }
+            
+            highlightSelectedOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function highlightSelectedOption(index, questionData) {
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('correct', 'incorrect');
+                
+                if (i === index) {
+                    if (Array.isArray(questionData.correct)) {
+                        if (questionData.correct.includes(i)) {
+                            option.classList.add('correct');
+                        } else {
+                            option.classList.add('incorrect');
+                            // Highlight correct answers for multiple select
+                            questionData.correct.forEach(correctIndex => {
+                                options[correctIndex].classList.add('correct');
+                            });
+                        }
+                    } else {
+                        if (i === questionData.correct) {
+                            option.classList.add('correct');
+                        } else {
+                            option.classList.add('incorrect');
+                            options[questionData.correct].classList.add('correct');
+                        }
+                    }
+                }
+            });
+        }
+
+        function showFeedback(index, questionData) {
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            let isCorrect = false;
+            if (Array.isArray(questionData.correct)) {
+                isCorrect = questionData.correct.includes(index);
+            } else {
+                isCorrect = index === questionData.correct;
+            }
+            
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'CORRECT! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                
+                if (Array.isArray(questionData.correct)) {
+                    const correctLetters = questionData.correct.map(c => String.fromCharCode(65 + c)).join(', ');
+                    feedbackText.textContent = `INCORRECT. The right answers are: ${correctLetters}`;
+                } else {
+                    const correctLetter = String.fromCharCode(65 + questionData.correct);
+                    feedbackText.textContent = `INCORRECT. The right answer is: ${correctLetter}`;
+                }
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.innerHTML = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function cancelSelection() {
+            const questionData = questions[currentQuestion];
+            selectedOption = null;
+            answers[questionData.id - 1] = null;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function nextCard() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                loadQuestion();
+            } else {
+                // Loop back to beginning
+                currentQuestion = 0;
+                loadQuestion();
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const questionData = questions[currentQuestion];
+                selectedOption = answers[questionData.id - 1];
+                loadQuestion();
+            }
+        }
+
+        // Initialize
+        loadQuestion();
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Number keys 1-4 for answer selection
+            if (event.key >= '1' && event.key <= '4') {
+                const index = parseInt(event.key) - 1;
+                selectOption(index);
+            }
+            // Letter keys A-D for answer selection
+            else if (event.key >= 'a' && event.key <= 'd') {
+                const index = event.key.charCodeAt(0) - 97;
+                selectOption(index);
+            }
+            else if (event.key >= 'A' && event.key <= 'D') {
+                const index = event.key.charCodeAt(0) - 65;
+                selectOption(index);
+            }
+            // Left/right arrow for navigation
+            else if (event.key === 'ArrowLeft') {
+                if (!document.getElementById('prevBtn').disabled) {
+                    previousCard();
+                }
+            }
+            else if (event.key === 'ArrowRight') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            }
+            // Space for next
+            else if (event.key === ' ' || event.key === 'Spacebar') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            }
+            // Escape key for cancel
+            else if (event.key === 'Escape') {
+                if (document.getElementById('cancelBtn').classList.contains('show')) {
+                    cancelSelection();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
